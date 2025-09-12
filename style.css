@@ -1,0 +1,12 @@
+#container{
+   text-align: center;
+   justify-content: center;
+   align-items: center;
+}
+input{
+    width: 920px;
+    height: 40px;
+}
+h2{
+    text-decoration-style: solid;
+}

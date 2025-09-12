@@ -23,6 +23,43 @@ document.getElementById('addcontact').addEventListener('click', async () => {
     const li = document.createElement('li');
     li.textContent = `${newContact.name} - ${newContact.phone}`;
     list.appendChild(li);
+
+// Edit button
+const editBtn=document.createElement("button")
+editBtn.textContent="Edit"
+editBtn.className="btn btn-warning btn-sm ms-2"
+li.appendChild(editBtn)
+list.appendChild(li)
+editBtn.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    const newCont=prompt("Edit your Contact",li.firstChild.textContent);
+    if(newCont)li.firstChild.textContent=newCont;
+})
+
+// delete button 
+    const delBtn = document.createElement("button")
+    delBtn.textContent = "Delete"
+    delBtn.className = "btn btn-danger btn-sm ms-2"
+    li.appendChild(delBtn);
+    list.appendChild(li);
+    delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        li.remove();
+    })
+
+
+
+
+
+// delete all
+ const deleteAllBtn=document.getElementById('deleteAll');
+
+deleteAllBtn.addEventListener("click",()=>{
+    list.innerHTML="";
+});
+
+
+
 });
 
 // View All Contacts
@@ -39,3 +76,4 @@ document.getElementById('viewall').addEventListener('click', async () => {
     });
 });
 
+    
